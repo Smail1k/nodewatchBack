@@ -1,0 +1,20 @@
+<service>
+  <id>NodeWatch</id>
+  <name>NodeWatch monitoring</name>
+  <description>Local observation of this Windows server; no remote OS control.</description>
+  <executable>%BASE%\runtime\bin\java.exe</executable>
+  <arguments>-jar "%BASE%\app\nodewatch.jar" --spring.config.additional-location="file:%BASE%/config/" --spring.profiles.active=tls,audit-kafka,windows-collector</arguments>
+  <workingdirectory>%BASE%</workingdirectory>
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>true</delayedAutoStart>
+  <serviceaccount>
+    <username>NT AUTHORITY\LocalService</username>
+  </serviceaccount>
+  <onfailure action="restart" delay="15 sec"/>
+  <stoptimeout>45 sec</stoptimeout>
+  <logpath>%BASE%\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+</service>

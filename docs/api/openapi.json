@@ -1,0 +1,2235 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "NodeWatch API — agreed for implementation",
+    "version": "0.1.0-draft.2",
+    "description": "Contract 0.1.0-draft.2 agreed backend/frontend. All 14 HTTP operation sources added; compilation/runtime unverified. One Windows Server; no OS management."
+  },
+  "servers": [
+    {
+      "url": "https://localhost:8443/api/v1",
+      "description": "Proposed deployment URL; TLS installation pending. Scaffold binds HTTP loopback:8080 only."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Authentication",
+      "description": "One application administrator."
+    },
+    {
+      "name": "Monitoring",
+      "description": "Measurements, audit, alerts, export and monitoring settings."
+    }
+  ],
+  "security": [
+    {
+      "sessionToken": []
+    }
+  ],
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "operationId": "login",
+        "summary": "login",
+        "description": "Agreed contract. Implementation source added, build/runtime unverified. See docs/auth.md.",
+        "tags": [
+          "Authentication"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "summary": "logout",
+        "description": "Agreed contract. Implementation source added, build/runtime unverified. See docs/auth.md.",
+        "tags": [
+          "Authentication"
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Session invalidated."
+          }
+        },
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/overview": {
+      "get": {
+        "operationId": "getOverview",
+        "summary": "getOverview",
+        "description": "Agreed contract. Implementation source added, build/runtime unverified. See docs/auth.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/metrics/latest": {
+      "get": {
+        "operationId": "getLatestMetrics",
+        "summary": "getLatestMetrics",
+        "description": "Agreed contract. Implementation source added, build/runtime unverified. See docs/auth.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LatestMetrics"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/metrics/history": {
+      "get": {
+        "operationId": "getMetricHistory",
+        "summary": "getMetricHistory",
+        "description": "Agreed contract. Source added; compilation/runtime not yet verified. See docs/B1.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "description": "Inclusive lower bound.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "description": "Exclusive upper bound; must be later than from.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "description": "Zero-based page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "description": "Maximum rows per page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "description": "Time then id, both in this direction; default desc.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/events": {
+      "get": {
+        "operationId": "getEvents",
+        "summary": "getEvents",
+        "description": "Agreed contract. Source added, build/runtime unverified. See docs/events.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "description": "Inclusive lower bound.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "description": "Exclusive upper bound; must be later than from.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "description": "Exact category.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AUTHENTICATION",
+                "COMMAND",
+                "RESOURCE_ACCESS",
+                "FILE_REGISTRY_PERMISSIONS",
+                "ACCOUNT",
+                "GROUP_PRIVILEGES",
+                "CONFIGURATION_FILE",
+                "SERVICE",
+                "SCHEDULER_AUTORUN",
+                "AUDIT",
+                "REMOTE_CONNECTION",
+                "NETWORK_FIREWALL",
+                "SOFTWARE",
+                "DEVICE_CONNECTION"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "actor",
+            "required": false,
+            "description": "Case-insensitive literal substring; unknown actor does not match.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "object",
+            "required": false,
+            "description": "Case-insensitive literal substring.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "outcome",
+            "required": false,
+            "description": "Exact outcome.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SUCCESS",
+                "FAILURE",
+                "UNKNOWN"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "description": "Zero-based page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "description": "Maximum rows per page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "description": "Time then id, both in this direction; default desc.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/events/{id}": {
+      "get": {
+        "operationId": "getEvent",
+        "summary": "getEvent",
+        "description": "Agreed contract. Source added, build/runtime unverified. See docs/events.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditEvent"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found or removed by retention cleanup.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/alerts": {
+      "get": {
+        "operationId": "getAlerts",
+        "summary": "getAlerts",
+        "description": "Agreed contract. Source added; compilation/runtime not yet verified. See docs/B1.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "description": "Inclusive lower bound.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "description": "Exclusive upper bound; must be later than from.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "description": "Exact state.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "RECOVERED",
+                "EVENT"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "severity",
+            "required": false,
+            "description": "Exact importance.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "INFO",
+                "WARNING",
+                "CRITICAL"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "ruleId",
+            "required": false,
+            "description": "Exact rule id.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "description": "Zero-based page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "description": "Maximum rows per page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "description": "Time then id, both in this direction; default desc.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/alerts/{id}": {
+      "get": {
+        "operationId": "getAlert",
+        "summary": "getAlert",
+        "description": "Agreed contract. Source added; compilation/runtime not yet verified. See docs/B1.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Alert"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found or removed by retention cleanup.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/settings": {
+      "get": {
+        "operationId": "getSettings",
+        "summary": "getSettings",
+        "description": "Agreed contract. Source added; compilation/runtime not yet verified. See docs/B1.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Settings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-implementation-status": "source-added-unverified"
+      },
+      "put": {
+        "operationId": "replaceSettings",
+        "summary": "replaceSettings",
+        "description": "Agreed contract. Source added; compilation/runtime not yet verified. See docs/B1.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Settings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Settings revision mismatch; reload settings before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Settings"
+              }
+            }
+          }
+        },
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/metrics/export": {
+      "get": {
+        "operationId": "exportMetrics",
+        "summary": "exportMetrics",
+        "description": "Agreed contract. Source added; compilation/runtime not yet verified. See docs/B1.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "attachment; filename=\"nodewatch-<dataset>.csv\""
+              },
+              "Content-Length": {
+                "required": true,
+                "schema": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 0
+                },
+                "description": "Exact number of response body bytes, including BOM. Compare bytes saved before accepting file."
+              },
+              "X-Content-SHA256": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "description": "SHA-256 of exact response body bytes as lowercase hex. Compare before renaming local temporary file."
+              },
+              "Content-Encoding": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "identity"
+                  ]
+                },
+                "description": "No content compression or transformation; hash and size apply to saved bytes."
+              }
+            },
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "description": "Inclusive lower bound.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "description": "Exclusive upper bound; must be later than from.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "description": "Time then id, both in this direction; default desc.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/events/export": {
+      "get": {
+        "operationId": "exportEvents",
+        "summary": "exportEvents",
+        "description": "Agreed contract. Source added; compilation/runtime not yet verified. See docs/B1.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "attachment; filename=\"nodewatch-<dataset>.csv\""
+              },
+              "Content-Length": {
+                "required": true,
+                "schema": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 0
+                },
+                "description": "Exact number of response body bytes, including BOM. Compare bytes saved before accepting file."
+              },
+              "X-Content-SHA256": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "description": "SHA-256 of exact response body bytes as lowercase hex. Compare before renaming local temporary file."
+              },
+              "Content-Encoding": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "identity"
+                  ]
+                },
+                "description": "No content compression or transformation; hash and size apply to saved bytes."
+              }
+            },
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "description": "Inclusive lower bound.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "description": "Exclusive upper bound; must be later than from.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "description": "Exact category.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AUTHENTICATION",
+                "COMMAND",
+                "RESOURCE_ACCESS",
+                "FILE_REGISTRY_PERMISSIONS",
+                "ACCOUNT",
+                "GROUP_PRIVILEGES",
+                "CONFIGURATION_FILE",
+                "SERVICE",
+                "SCHEDULER_AUTORUN",
+                "AUDIT",
+                "REMOTE_CONNECTION",
+                "NETWORK_FIREWALL",
+                "SOFTWARE",
+                "DEVICE_CONNECTION"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "actor",
+            "required": false,
+            "description": "Case-insensitive literal substring; unknown actor does not match.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "object",
+            "required": false,
+            "description": "Case-insensitive literal substring.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "outcome",
+            "required": false,
+            "description": "Exact outcome.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SUCCESS",
+                "FAILURE",
+                "UNKNOWN"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "description": "Time then id, both in this direction; default desc.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "x-implementation-status": "source-added-unverified"
+      }
+    },
+    "/alerts/export": {
+      "get": {
+        "operationId": "exportAlerts",
+        "summary": "exportAlerts",
+        "description": "Agreed contract. Source added; compilation/runtime not yet verified. See docs/B1.md.",
+        "tags": [
+          "Monitoring"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful contract response; runtime not verified.",
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "attachment; filename=\"nodewatch-<dataset>.csv\""
+              },
+              "Content-Length": {
+                "required": true,
+                "schema": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 0
+                },
+                "description": "Exact number of response body bytes, including BOM. Compare bytes saved before accepting file."
+              },
+              "X-Content-SHA256": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "description": "SHA-256 of exact response body bytes as lowercase hex. Compare before renaming local temporary file."
+              },
+              "Content-Encoding": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "identity"
+                  ]
+                },
+                "description": "No content compression or transformation; hash and size apply to saved bytes."
+              }
+            },
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or time range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage or required backend service unavailable; never substitute zero measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "description": "Inclusive lower bound.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "description": "Exclusive upper bound; must be later than from.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "RFC3339, UTC with Z. Instants, never local wall time."
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "description": "Exact state.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "RECOVERED",
+                "EVENT"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "severity",
+            "required": false,
+            "description": "Exact importance.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "INFO",
+                "WARNING",
+                "CRITICAL"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "ruleId",
+            "required": false,
+            "description": "Exact rule id.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "description": "Time then id, both in this direction; default desc.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "x-implementation-status": "source-added-unverified"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Proposed opaque session token. Keep in client memory; TLS required across network."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ]
+      },
+      "LoginRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "login": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 1,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "login",
+          "password"
+        ]
+      },
+      "Session": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "enum": [
+              "Bearer"
+            ]
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time."
+          },
+          "serverTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time."
+          }
+        },
+        "required": [
+          "accessToken",
+          "tokenType",
+          "expiresAt",
+          "serverTime"
+        ]
+      },
+      "Freshness": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lastMeasuredAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time.",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "FRESH",
+              "STALE",
+              "UNKNOWN"
+            ]
+          },
+          "staleAfterSeconds": {
+            "type": "integer",
+            "enum": [
+              30
+            ]
+          }
+        },
+        "required": [
+          "lastMeasuredAt",
+          "state",
+          "staleAfterSeconds"
+        ]
+      },
+      "Disk": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "totalBytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "nullable": true
+          },
+          "freeBytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "nullable": true
+          },
+          "freePercent": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0,
+            "maximum": 100,
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "totalBytes",
+          "freeBytes",
+          "freePercent"
+        ]
+      },
+      "NetworkInterface": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "rxBytesPerSecond": {
+            "type": "number",
+            "minimum": 0,
+            "nullable": true
+          },
+          "txBytesPerSecond": {
+            "type": "number",
+            "minimum": 0,
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "rxBytesPerSecond",
+          "txBytesPerSecond"
+        ]
+      },
+      "MetricSample": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "measuredAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time."
+          },
+          "cpuPercent": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0,
+            "maximum": 100,
+            "nullable": true
+          },
+          "ramPercent": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0,
+            "maximum": 100,
+            "nullable": true
+          },
+          "ramUsedBytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "nullable": true
+          },
+          "ramTotalBytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "nullable": true
+          },
+          "disks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Disk"
+            },
+            "nullable": true
+          },
+          "networkInterfaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NetworkInterface"
+            },
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "measuredAt",
+          "cpuPercent",
+          "ramPercent",
+          "ramUsedBytes",
+          "ramTotalBytes",
+          "disks",
+          "networkInterfaces"
+        ]
+      },
+      "Service": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string",
+            "nullable": true
+          },
+          "measuredAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time.",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "RUNNING",
+              "STOPPED",
+              "START_PENDING",
+              "STOP_PENDING",
+              "PAUSED",
+              "PAUSE_PENDING",
+              "CONTINUE_PENDING",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "displayName",
+          "measuredAt",
+          "state"
+        ]
+      },
+      "LatestMetrics": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "serverTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time."
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          },
+          "sample": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MetricSample"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "serverTime",
+          "freshness",
+          "sample"
+        ]
+      },
+      "Overview": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "serverTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time."
+          },
+          "hostname": {
+            "type": "string",
+            "nullable": true
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/LatestMetrics"
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          },
+          "activeAlertCount": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "serverTime",
+          "hostname",
+          "metrics",
+          "services",
+          "activeAlertCount"
+        ]
+      },
+      "AuditEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time."
+          },
+          "receivedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "AUTHENTICATION",
+              "COMMAND",
+              "RESOURCE_ACCESS",
+              "FILE_REGISTRY_PERMISSIONS",
+              "ACCOUNT",
+              "GROUP_PRIVILEGES",
+              "CONFIGURATION_FILE",
+              "SERVICE",
+              "SCHEDULER_AUTORUN",
+              "AUDIT",
+              "REMOTE_CONNECTION",
+              "NETWORK_FIREWALL",
+              "SOFTWARE",
+              "DEVICE_CONNECTION"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "nullable": true
+          },
+          "action": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string",
+            "nullable": true
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "SUCCESS",
+              "FAILURE",
+              "UNKNOWN"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "provider": {
+                "type": "string"
+              },
+              "channel": {
+                "type": "string",
+                "nullable": true
+              },
+              "eventId": {
+                "type": "integer",
+                "nullable": true
+              },
+              "recordId": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": [
+              "provider",
+              "channel",
+              "eventId",
+              "recordId"
+            ]
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Only evidenced, sanitized values. No credentials."
+          },
+          "hostname": {
+            "type": "string",
+            "nullable": true,
+            "description": "Observed Windows event Computer/hostname, null when not evidenced. Never infer actor or hostname from backend HTTP host."
+          }
+        },
+        "required": [
+          "id",
+          "occurredAt",
+          "receivedAt",
+          "category",
+          "actor",
+          "action",
+          "object",
+          "outcome",
+          "source",
+          "details",
+          "hostname"
+        ]
+      },
+      "Alert": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ruleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "objectId": {
+            "type": "string",
+            "nullable": true
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "THRESHOLD",
+              "EVENT"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "RECOVERED",
+              "EVENT"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "INFO",
+              "WARNING",
+              "CRITICAL"
+            ]
+          },
+          "raisedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time."
+          },
+          "recoveredAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time.",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string"
+          },
+          "sourceEventId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "ruleId",
+          "objectId",
+          "kind",
+          "state",
+          "severity",
+          "raisedAt",
+          "recoveredAt",
+          "reason",
+          "sourceEventId"
+        ]
+      },
+      "Rule": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "CPU_HIGH",
+              "RAM_HIGH",
+              "DISK_LOW",
+              "SERVICE_STOPPED",
+              "FAILED_LOGINS",
+              "ADMIN_RIGHTS_GRANTED",
+              "FILE_CHANGED",
+              "REGISTRY_CHANGED",
+              "AUDIT_TAMPERED",
+              "DEVICE_CONNECTED"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "INFO",
+              "WARNING",
+              "CRITICAL"
+            ]
+          },
+          "objectIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "DISK_LOW/SERVICE_STOPPED/FILE_CHANGED/REGISTRY_CHANGED require selected objects when enabled; disabled placeholders may use []. CPU/RAM and global event rules use []."
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0,
+            "nullable": true
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "nullable": true
+          },
+          "windowSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "nullable": true
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "enabled",
+          "severity",
+          "objectIds",
+          "threshold",
+          "durationSeconds",
+          "windowSeconds",
+          "count"
+        ]
+      },
+      "Settings": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "metricIntervalSeconds": {
+            "type": "integer",
+            "enum": [
+              5
+            ]
+          },
+          "serviceIntervalSeconds": {
+            "type": "integer",
+            "enum": [
+              10
+            ]
+          },
+          "metricRetentionDays": {
+            "type": "integer",
+            "enum": [
+              30
+            ]
+          },
+          "eventRetentionDays": {
+            "type": "integer",
+            "enum": [
+              90
+            ]
+          },
+          "alertRetentionDays": {
+            "type": "integer",
+            "enum": [
+              90
+            ]
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "registryKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Rule"
+            }
+          }
+        },
+        "required": [
+          "revision",
+          "metricIntervalSeconds",
+          "serviceIntervalSeconds",
+          "metricRetentionDays",
+          "eventRetentionDays",
+          "alertRetentionDays",
+          "services",
+          "files",
+          "registryKeys",
+          "rules"
+        ]
+      },
+      "MetricPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "serverTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetricSample"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "serverTime",
+          "items",
+          "page",
+          "size",
+          "totalElements"
+        ]
+      },
+      "EventPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "serverTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEvent"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "serverTime",
+          "items",
+          "page",
+          "size",
+          "totalElements"
+        ]
+      },
+      "AlertPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "serverTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC3339, UTC with Z. Instants, never local wall time."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Alert"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "serverTime",
+          "items",
+          "page",
+          "size",
+          "totalElements"
+        ]
+      }
+    }
+  },
+  "x-status": "agreed-for-implementation",
+  "x-agreement": {
+    "date": "2026-11-18",
+    "polling": {
+      "overviewSeconds": 5,
+      "alertsSeconds": 5,
+      "overlap": false,
+      "history": "on-demand",
+      "settings": "on-demand",
+      "unauthorized": "stop polling, clear token, show login",
+      "close": "cancel requests"
+    }
+  }
+}

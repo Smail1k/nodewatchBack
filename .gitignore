@@ -1,0 +1,46 @@
+# Gradle и результаты сборки
+.gradle/
+build/
+out/
+dist/
+*.class
+*.jar
+!/gradle/wrapper/gradle-wrapper.jar
+*.msi
+*.exe
+/runtime/
+/deploy/windows/runtime/
+logs/
+export-cache/
+*.log
+
+# Настройки IDE и метаданные ОС
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Локальная конфигурация и секреты
+.env
+.env.*
+!.env.example
+application-local.*
+/config/application.yml
+/deploy/windows/config/application.yml
+secrets/
+store-password
+db_password
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+/server.crt
+dev/**/server.crt
+
+# Внутренние инструкции и журнал рабочих сессий
+/AGENTS.md
+/docs/PROGRESS.md

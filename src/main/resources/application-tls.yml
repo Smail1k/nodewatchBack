@@ -1,0 +1,8 @@
+server:
+  port: ${NODEWATCH_TLS_PORT:8443}
+  ssl:
+    enabled: true
+    key-store: ${NODEWATCH_TLS_KEY_STORE}
+    key-store-type: PKCS12
+    key-store-password: ${NODEWATCH_TLS_PASSWORD}
+    enabled-protocols: TLSv1.3,TLSv1.2

@@ -1,0 +1,15 @@
+{
+  "serverTime": "2026-11-23T09:00:00Z",
+  "hostname": null,
+  "metrics": {
+    "serverTime": "2026-11-23T09:00:00Z",
+    "freshness": {
+      "lastMeasuredAt": null,
+      "state": "UNKNOWN",
+      "staleAfterSeconds": 30
+    },
+    "sample": null
+  },
+  "services": [],
+  "activeAlertCount": 0
+}

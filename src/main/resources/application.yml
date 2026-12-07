@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: nodewatch
+  datasource:
+    url: ${NODEWATCH_DB_URL}
+    username: ${NODEWATCH_DB_USER}
+    password: ${NODEWATCH_DB_PASSWORD}
+    hikari:
+      connection-timeout: 5000
+      maximum-pool-size: 5
+  flyway:
+    enabled: true
+    clean-disabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.jdbc.fetch_size: 256
+  jackson:
+    time-zone: UTC
+    deserialization:
+      fail-on-unknown-properties: true
+      fail-on-ignored-properties: true
+server:
+  address: ${NODEWATCH_BIND_ADDRESS:127.0.0.1}
+  port: ${NODEWATCH_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
