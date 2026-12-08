@@ -8,6 +8,33 @@ PostgreSQL/Kafka/службы на целевой Windows Server. Существ
 
 ## Сборка
 
+На Windows 11 Pro x64 Docker Desktop может запускать контейнеры проекта
+через Hyper-V. При установке выберите режим для всех пользователей и Hyper-V.
+В Docker Desktop нужен режим Linux-контейнеров. Команда
+`docker info --format '{{.OSType}}'` должна вывести `linux`.
+[Установка Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/)
+
+Из корня backend запустите в обычном PowerShell:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\dev\Start-LocalStand.ps1
+```
+
+Скрипт собирает backend, поднимает PostgreSQL и Kafka через Docker Compose,
+создаёт топик, при первом запуске запрашивает администратора приложения и
+запускает HTTPS с Windows-сборщиком. Оставьте это окно открытым.
+
+После запуска Spring выполните из того же каталога во втором окне PowerShell:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\dev\Start-LocalStand.ps1 -Client
+```
+
+Адрес сервера в клиенте — `https://localhost:8443/api/v1`. Скрипт хранит
+секреты и сертификаты в `%LOCALAPPDATA%\NodeWatch-dev`. Данные PostgreSQL и
+Kafka хранятся в именованных томах Compose. Для уже созданной базы используйте
+её исходный пароль в файле `db-password` в указанном каталоге.
+
 JDK 21, JAVA_HOME на этот JDK, доступ к services.gradle.org и Maven Central:
 
 ```powershell
