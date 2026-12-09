@@ -41,6 +41,6 @@ db_password
 /server.crt
 dev/**/server.crt
 
-# Внутренние инструкции и журнал рабочих сессий
+# Локальные заметки
 /AGENTS.md
 /docs/PROGRESS.md

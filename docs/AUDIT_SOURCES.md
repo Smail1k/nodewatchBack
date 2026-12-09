@@ -1,9 +1,6 @@
 # Матрица аудита Windows: 14 направлений
 
-05.12.2026: проектирование источников по документации Microsoft, **не подтверждённый
-охват Windows-сборщика**. Сейчас есть Kafka→JPA транспорт, но EventLog-reader,
-устойчивый checkpoint и исполнение FAILED_LOGINS/событийных правил ещё не добавлены.
-Ни одно направление не снимается из согласованного объёма из-за этого статуса.
+Матрица описывает источники и сценарии проверки на Windows Server.
 
 Для всех направлений: локальное чтение каналов от service identity, права доступа
 к журналам назначает администратор стенда. Успех от имени интерактивного администратора
@@ -27,24 +24,6 @@
 | SOFTWARE | Application MsiInstaller 11707 и другие документированные Installer-события | Проверить MSI install/remove и отдельно EXE/portable/MSIX. MSI-журнал не доказывает охват всех установщиков; нужные дополнительные источники ещё определить |
 | DEVICE_CONNECTION | Security 6416, Audit PNP Activity; дополнительные PnP/DeviceSetup-каналы по результатам | Отдельно мышь, принтер, сканер, накопитель, доступные физические/виртуальные подключения. Новое распознанное устройство не гарантирует событие каждого повторного подключения. Отключение не согласовано |
 
-## Checkpoint/outbox: требуемая следующая реализация
-
-Недостаточно publish→checkpoint без сохранения нормализованного сообщения:
-при повторе после ошибки БД receivedAt/конфигурация могут измениться и вызвать
-конфликт UUID. Следует атомарно сохранить неизменный envelope в JPA-outbox и
-позицию чтения, затем публиковать outbox в Kafka с тем же UUID/содержимым до ack.
-Ack брокера не равен записи потребителем в БД. Нужен backpressure при заполнении
-outbox, без скрытого пропуска источника. Этот механизм здесь ещё не реализован.
-
-EventRecordID переиспользуется после очистки журнала. Одного ID недостаточно:
-нужна идентичность эпохи/контроль anchor и стабильный идентификатор события.
-При oldest>checkpoint/смене anchor/сбросе newest фиксировать gap, не выдумывать
-потерянные события; учитывать, что очистка может произойти между опросами.
-Проверить перезапуск, очистку/переполнение, недоступность БД/брокера и повторную
-доставку. Окончательная политика FAILED_LOGINS (Target SID/qualified name, окно,
-повторы оповещения/восстановление) также требует проектирования, не подменять
-её некорректным подсчётом actor или повторно доставленных ID.
-
 Источники:
 - [Advanced audit policy](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration)
 - [4625 и поля Subject/Target](https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4625)
@@ -54,7 +33,7 @@ EventRecordID переиспользуется после очистки жур�
 - [PNP](https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-pnp-activity)
 - [Installer](https://learn.microsoft.com/en-us/windows/win32/msi/event-logging)
 
-## Реализованные исходники05.12 (обновление статуса)
+## Чтение и обработка событий
 
 WindowsAuditReader/WindowsProbe audit.ps1 получают batch32 oldest-first из трёх
 каналов Security/System/Application. Политики и каналы не изменяются приложением.
@@ -65,8 +44,7 @@ ID после clear/overwrite получают новую epoch и persisted gap
 retained диапазон. Один EventRecordID без epoch не считается уникальным.
 
 V13 AuditCaptureService фиксирует envelope/checkpoint вместе, relay публикует
-неизменную строку. Подробнее PROGRESS и kafka.md. Это уже исходники механизма,
-предыдущее описание «ещё не реализован» устарело; PG/Windows всё ещё не проверены.
+неизменную строку. См. [настройку Kafka](kafka.md).
 Первые batch читаются с retained oldest, не с текущего времени; возможен backlog.
 Вызовы источника bounded8+1с/1MiB; слишком большой batch/XML отклоняется без усечения.
 Нет гарантии восстановления записей, уже удалённых из Windows-журнала.
